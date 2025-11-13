@@ -1,0 +1,515 @@
+:root{
+  --navy:#0a1424;
+  --navy-2:#0f1d33;
+  --gold:#caa44c;
+  --gold-2:#e0be63;
+  --text:#e6e8ee;
+  --muted:#a9afbf;
+  --accent:#6aa0ff;
+  --shadow:rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--navy);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--gold)}
+.container{width:92%;max-width:1200px;margin:0 auto}
+
+header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(10,20,36,.9),rgba(10,20,36,.6));backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid rgba(202,164,76,.15)}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:34px;height:34px;border-radius:50%;background:radial-gradient(ellipse at 30% 30%,var(--gold-2),var(--gold) 60%,#8e7630 100%);box-shadow:0 0 0 2px rgba(202,164,76,.25)}
+.brand h1{font-size:18px;letter-spacing:.12em;margin:0;text-transform:uppercase}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{opacity:.9}
+.cta{background:var(--gold);color:#111;padding:10px 16px;border-radius:6px;border:1px solid rgba(255,255,255,.08);font-weight:600}
+.cta:hover{background:var(--gold-2);color:#111}
+
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid rgba(202,164,76,.18)}
+.slide{position:absolute;inset:0;background-position:center;background-size:cover;opacity:0;transition:opacity 900ms ease}
+.slide.active{opacity:1}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,36,.35),rgba(10,20,36,.75))}
+.hero-content{position:relative;text-align:center;z-index:2}
+.kicker{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:12px;opacity:.95}
+.hero h2{font-size:52px;margin:.3em 0 .1em;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 10px 30px var(--shadow)}
+.hero p{max-width:760px;margin:0 auto 18px;color:var(--muted)}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 18px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.02)}
+.btn.primary{background:var(--gold);color:#111;border-color:rgba(0,0,0,.12);font-weight:700}
+.btn.primary:hover{background:var(--gold-2)}
+.btn.outline:hover{border-color:var(--gold);color:var(--gold)}
+
+.partner-strip{background:#050a13;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 0;overflow:hidden}
+.partner-track{display:flex;gap:48px;animation:scroll 28s linear infinite;will-change:transform}
+.partner-track img{height:38px;filter:grayscale(100%) contrast(0.3) brightness(1.8);opacity:.9;transition:filter .3s, opacity .3s}
+.partner-track img:hover{filter:none;opacity:1}
+@keyframes scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+.section{padding:64px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.section h3{font-size:28px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.22em}
+.section .lead{color:var(--muted);max-width:860px}
+.grid{display:grid;gap:22px}
+.cards{grid-template-columns:repeat(12,1fr)}
+.card{grid-column:span 6;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px var(--shadow)}
+.card-media{aspect-ratio:16/9;background:#0c162a}
+.card-body{padding:16px}
+.card h4{margin:0 0 6px;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.badges{display:flex;gap:8px;margin-top:8px}
+.badge{font-size:12px;padding:4px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;color:var(--muted)}
+
+.pack{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tag{padding:8px 10px;border:1px dashed rgba(202,164,76,.45);border-radius:8px;color:var(--gold)}
+.quote{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.select{background:#0d1a30;border:1px solid rgba(255,255,255,.12);color:var(--text);padding:10px;border-radius:8px}
+.ask{background:var(--gold);color:#111;border:0;padding:10px 14px;border-radius:8px;font-weight:700}
+
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.gallery .g{grid-column:span 6;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.gallery .g.wide{grid-column:span 12}
+
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.figure{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.figure img{width:100%;height:auto;display:block}
+
+form{display:grid;gap:12px}
+input,textarea,select{padding:12px 14px;border-radius:8px;background:#0d1a30;border:1px solid rgba(255,255,255,.12);color:var(--text)}
+textarea{min-height:120px}
+button[type=submit]{background:var(--gold);color:#111;border:0;padding:12px 16px;border-radius:8px;font-weight:700}
+
+footer{padding:32px 0;background:#070e1b;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.footer-col{grid-column:span 4}
+.footer-col h5{margin:0 0 8px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.small{font-size:13px;color:#93a0b8}
+
+@media(max-width:960px){
+  .hero h2{font-size:38px}
+  .split{grid-template-columns:1fr}
+  .card{grid-column:span 12}
+  .gallery .g{grid-column:span 12}
+  .footer-col{grid-column:span 12}
+}
+script.js
+
+js
+// Simple hero slider
+const slides = document.querySelectorAll('.slide');
+let idx = 0;
+function showSlide(i){
+  slides.forEach((s,j)=>s.classList.toggle('active', j===i));
+}
+function nextSlide(){
+  idx = (idx+1)%slides.length;
+  showSlide(idx);
+}
+if(slides.length){
+  showSlide(0);
+  setInterval(nextSlide, 5000);
+}
+
+// Quote form package autofill
+document.querySelectorAll('[data-pack]').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    const select = document.querySelector('#service');
+    const pack = el.getAttribute('data-pack');
+    if(select){
+      select.value = el.getAttribute('data-service') || select.value;
+    }
+    const msg = document.querySelector('#message');
+    if(msg){
+      msg.value = `Demande de devis pour le pack ${pack} – merci d’indiquer date, lieu, véhicule/événement et contraintes.`;
+      msg.focus();
+    }
+    window.location.hash = '#devis';
+  });
+});
+index.html (Accueil)
+
+xml
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OptikMédia.Prod – Photographie & Vidéo Automobile</title>
+  <meta name="description" content="OptikMédia.Prod – Studio créatif: photo, vidéo, drone & graphisme pour concessions, particuliers et événementiel automobile.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container navbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true"></div>
+      <h1>OptikMédia.Prod</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="portfolio.html">Portefolio</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="contact.html" class="cta">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Héros">
+    <div class="slide" style="background-image:url('assets/hero1.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/hero2.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/hero3.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <div class="kicker">Photographie – Vidéo – Drone – Graphisme</div>
+      <h2>OptikMédia.Prod</h2>
+      <p>Production cinématographique automobile pour marques, concessions et passionnés: visuels qui respirent, cadrages précis, et récits qui valorisent vos véhicules et événements.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#services">Découvrir nos services</a>
+        <a class="btn outline" href="portfolio.html">Voir le portefolio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-strip" aria-label="Partenaires">
+    <div class="container" style="overflow:hidden">
+      <div class="partner-track">
+        <img src="assets/partners/xpeng.svg" alt="Xpeng">
+        <img src="assets/partners/kia.svg" alt="Kia">
+        <img src="assets/partners/mazda.svg" alt="Mazda">
+        <img src="assets/partners/xpeng.svg" alt="Xpeng">
+        <img src="assets/partners/kia.svg" alt="Kia">
+        <img src="assets/partners/mazda.svg" alt="Mazda">
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <h3>Services</h3>
+      <p class="lead">Packages modulaires pour concessions, lancements, particuliers et rallyes: photo, vidéo, drone et couverture événementielle, avec livrables prêts réseaux et print.</p>
+
+      <div class="grid cards">
+        <article class="card">
+          <div class="card-media"><img src="assets/services/photo.jpg" alt="Photographie automobile"></div>
+          <div class="card-body">
+            <h4>Photographie</h4>
+            <p>Set studio/location, détails, rolling shots, intérieur, lumière naturelle et flash créatif, retouche colorimétrique cohérente.</p>
+            <div class="badges">
+              <span class="badge">Concession</span>
+              <span class="badge">Particuliers</span>
+              <span class="badge">Catalogue</span>
+            </div>
+            <div class="pack">
+              <button class="tag" data-pack="Photo Essentiel" data-service="photo">Essentiel</button>
+              <button class="tag" data-pack="Photo Premium" data-service="photo">Premium</button>
+              <button class="tag" data-pack="Photo Signature" data-service="photo">Signature</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="assets/services/video.jpg" alt="Vidéo automobile"></div>
+          <div class="card-body">
+            <h4>Vidéo</h4>
+            <p>Film cinématique 4K, plans stabilisés, audio de moteur, motion design, versions verticales courtes pour social.</p>
+            <div class="badges">
+              <span class="badge">Lancement</span>
+              <span class="badge">Pub locale</span>
+              <span class="badge">Reels/Shorts</span>
+            </div>
+            <div class="pack">
+              <button class="tag" data-pack="Vidéo Essentiel" data-service="video">Essentiel</button>
+              <button class="tag" data-pack="Vidéo Premium" data-service="video">Premium</button>
+              <button class="tag" data-pack="Vidéo Signature" data-service="video">Signature</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="assets/services/drone.jpg" alt="Drone automobile"></div>
+          <div class="card-body">
+            <h4>Drone</h4>
+            <p>Plans aériens, FPV cinématique, autorisations, repérages météo et sécurité, intégration dans films ou posts.</p>
+            <div class="badges">
+              <span class="badge">FPV</span>
+              <span class="badge">Aérien</span>
+              <span class="badge">Compliance</span>
+            </div>
+            <div class="pack">
+              <button class="tag" data-pack="Drone Essentiel" data-service="drone">Essentiel</button>
+              <button class="tag" data-pack="Drone Premium" data-service="drone">Premium</button>
+              <button class="tag" data-pack="Drone Signature" data-service="drone">Signature</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="assets/services/event.jpg" alt="Événement automobile"></div>
+          <div class="card-body">
+            <h4>Événementiel</h4>
+            <p>Rallyes, inaugurations, journées portes ouvertes: couverture photo/vidéo, highlights 24–48h, livrables press & social.</p>
+            <div class="badges">
+              <span class="badge">Live</span>
+              <span class="badge">Aftermovie</span>
+              <span class="badge">Press kit</span>
+            </div>
+            <div class="pack">
+              <button class="tag" data-pack="Event Essentiel" data-service="event">Essentiel</button>
+              <button class="tag" data-pack="Event Premium" data-service="event">Premium</button>
+              <button class="tag" data-pack="Event Signature" data-service="event">Signature</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="devis" class="section" style="padding-top:28px">
+        <h3>Demander un devis</h3>
+        <p class="lead">Choisissez votre prestation et indiquez le pack, la date, le lieu, le véhicule/événement, et vos attentes pour un chiffrage précis.</p>
+        <form action="#" method="post">
+          <label>Prestation
+            <select id="service" name="service" class="select">
+              <option value="photo">Photographie</option>
+              <option value="video">Vidéo</option>
+              <option value="drone">Drone</option>
+              <option value="event">Événementiel</option>
+              <option value="graphisme">Graphisme</option>
+            </select>
+          </label>
+          <label>Nom / Société
+            <input type="text" name="name" placeholder="Votre nom ou entreprise" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" placeholder="vous@exemple.com" required>
+          </label>
+          <label>Message
+            <textarea id="message" name="message" placeholder="Pack choisi, contexte, délais souhaités..."></textarea>
+          </label>
+          <button type="submit">Envoyer la demande</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h3>Signature visuelle</h3>
+        <p class="lead">Rendus contrastés, bleus profonds et accents dorés, respiration et cadres précis: une grammaire visuelle pensée pour sublimer lignes et matières.</p>
+      </div>
+      <div class="figure"><img src="assets/signature.jpg" alt="Style cinématographique bleu or"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h5>OptikMédia.Prod</h5>
+      <p class="small">Studio créatif: photographie, vidéo, drone et graphisme pour l’automobile. Basé en Normandie, déplacement France/Europe.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Liens</h5>
+      <p class="small"><a href="portfolio.html">Portefolio</a> · <a href="about.html">À propos</a> · <a href="contact.html">Contact</a></p>
+    </div>
+    <div class="footer-col">
+      <h5>Suivre</h5>
+      <p class="small"><a href="#" aria-label="Instagram">Instagram</a> · <a href="#" aria-label="YouTube">YouTube</a> · <a href="#" aria-label="LinkedIn">LinkedIn</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
+portfolio.html
+
+xml
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portefolio – OptikMédia.Prod</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container navbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <h1>OptikMédia.Prod</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a class="cta" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="container">
+    <h3>Portefolio</h3>
+    <p class="lead">Sélection de séries automobiles: studio, outdoor, rolling, détails et événements.</p>
+    <div class="gallery">
+      <div class="g wide"><img src="assets/folio/series1.jpg" alt="Série 1"></div>
+      <div class="g"><img src="assets/folio/series2.jpg" alt="Série 2"></div>
+      <div class="g"><img src="assets/folio/series3.jpg" alt="Série 3"></div>
+      <div class="g"><img src="assets/folio/series4.jpg" alt="Série 4"></div>
+      <div class="g"><img src="assets/folio/series5.jpg" alt="Série 5"></div>
+      <div class="g wide"><img src="assets/folio/series6.jpg" alt="Série 6"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h5>OptikMédia.Prod</h5>
+      <p class="small">Créateurs d’images automobiles.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Devis</h5>
+      <p class="small"><a href="index.html#devis">Demander un devis</a></p>
+    </div>
+    <div class="footer-col">
+      <h5>Réseaux</h5>
+      <p class="small"><a href="#">Instagram</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+about.html
+
+xml
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>À propos – OptikMédia.Prod</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container navbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <h1>OptikMédia.Prod</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a class="cta" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="container split">
+    <div>
+      <h3>À propos</h3>
+      <p class="lead">Deux photographes/vidéastes et un graphiste réunissent technique et direction artistique pour des visuels automobiles qui respirent.</p>
+      <ul>
+        <li>Expertise concessions: process, parcs VO/VN, priorisation des véhicules clés.</li>
+        <li>Workflow cinéma: préprod, storyboard, tournage stabilisé, sound design, étalonnage.</li>
+        <li>Identité visuelle: logos, gabarits réseaux, PLV et habillages print.</li>
+      </ul>
+    </div>
+    <div class="figure"><img src="assets/team.jpg" alt="L’équipe OptikMédia.Prod"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h5>OptikMédia.Prod</h5>
+      <p class="small">Basé en Normandie – déplacement France/Europe.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Liens</h5>
+      <p class="small"><a href="portfolio.html">Portefolio</a></p>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <p class="small"><a href="contact.html">Écrire</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+contact.html
+
+xml
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact – OptikMédia.Prod</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container navbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <h1>OptikMédia.Prod</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a class="cta" href="index.html#devis">Devis</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="container">
+    <h3>Contact</h3>
+    <p class="lead">Parlez-nous de votre projet: concession, lancement, shooting privé ou événement.</p>
+    <form action="#" method="post">
+      <label>Nom / Société
+        <input type="text" name="name" placeholder="Votre nom ou entreprise" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" placeholder="vous@exemple.com" required>
+      </label>
+      <label>Objet
+        <input type="text" name="subject" placeholder="Objet du message">
+      </label>
+      <label>Message
+        <textarea name="message" placeholder="Votre besoin, dates, lieux, livrables attendus..."></textarea>
+      </label>
+      <button type="submit">Envoyer</button>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h5>OptikMédia.Prod</h5>
+      <p class="small">contact@optikmedia.prod · +33 6 00 00 00 00</p>
+    </div>
+    <div class="footer-col">
+      <h5>Adresse</h5>
+      <p class="small">Normandie, France</p>
+    </div>
+    <div class="footer-col">
+      <h5>Réseaux</h5>
+      <p class="small"><a href="#">Instagram</a> · <a href="#">YouTube</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
